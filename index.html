@@ -244,9 +244,53 @@ ol.obj{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
   .switch button:hover svg{transform:rotate(-10deg) scale(1.15)}
 }
 @media (prefers-reduced-motion:reduce){.view.enter{animation:none}.switch .pillbg{transition:none}}
+
+/* ===== love intro ===== */
+body.locked{overflow:hidden}
+.love{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;text-align:center;
+  padding:calc(env(safe-area-inset-top,0px) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(120% 90% at 50% 20%,var(--cover-a) 0%,var(--cover-b) 55%,var(--desk) 100%)}
+.love.leaving{animation:loveOut .9s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes loveOut{to{opacity:0;transform:scale(1.15);filter:blur(6px)}}
+.love .card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:520px}
+.love .bigheart{width:min(150px,36vw);filter:drop-shadow(0 18px 24px rgba(214,93,139,.35))}
+.love h1{font-size:clamp(2.4rem,9vw,4.2rem);font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.love h1 em{font-style:normal;color:var(--rose)}
+.love .ask{font-family:var(--f-hand);font-size:clamp(1.6rem,5vw,2.1rem);color:var(--mauve)}
+.love .choices{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:70px}
+.love .yes{font-size:1.15rem;padding:14px 38px;transition:transform .25s,font-size .3s,padding .3s}
+.love .no{font-size:1.05rem;padding:12px 30px;background:var(--paper);color:var(--rose);border:1.5px solid var(--rose);box-shadow:0 8px 18px -12px var(--rose);
+  transition:left .45s cubic-bezier(.4,1.6,.5,1),top .45s cubic-bezier(.4,1.6,.5,1),transform .3s;white-space:nowrap}
+.love .no.flying{position:fixed;z-index:3}
+.love .bg-heart{position:absolute;bottom:-60px;color:var(--rose);opacity:.35;pointer-events:none;font-size:var(--s,24px);
+  animation:floatUp var(--d,9s) linear infinite;animation-delay:var(--delay,0s)}
+.love .bg-heart:nth-child(even){color:var(--mauve)}
+@keyframes floatUp{from{transform:translateY(0) rotate(0)}to{transform:translateY(-120vh) rotate(40deg)}}
+@media (prefers-reduced-motion:no-preference){
+  .love .bigheart{animation:beat 1.3s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(.97)}45%{transform:scale(1.08)}}
+  .love .card>*{animation:inUp .8s cubic-bezier(.2,.8,.2,1) both}
+  .love .card>*:nth-child(2){animation-delay:.15s}.love .card>*:nth-child(3){animation-delay:.3s}.love .card>*:nth-child(4){animation-delay:.45s}
+  @keyframes inUp{from{transform:translateY(18px)}to{transform:none}}
+  .love .no.dodge{animation:wiggle .4s}
+  @keyframes wiggle{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+}
+@media (prefers-reduced-motion:reduce){.love .bg-heart{display:none}.love.leaving{animation-duration:.01s}}
 </style>
 </head>
 <body>
+
+<div class="love" id="love" role="dialog" aria-modal="true" aria-labelledby="loveTitle">
+  <div class="card">
+    <svg class="bigheart" viewBox="0 0 24 22" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F28DB2"/><stop offset="1" stop-color="#D65D8B"/></linearGradient></defs><path d="M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="url(#lg)"/><ellipse cx="8" cy="8.5" rx="2" ry="1.3" fill="#fff" opacity=".45" transform="rotate(-30 8 8.5)"/></svg>
+    <h1 id="loveTitle">I love you <em>so much</em></h1>
+    <p class="ask">Say yes to continue ♡</p>
+    <div class="choices">
+      <button class="yes" id="loveYes">Yes</button>
+      <button class="no" id="loveNo">No</button>
+    </div>
+  </div>
+</div>
 
 <nav class="switchbar" aria-label="Choose material">
   <div class="switch" role="tablist" id="switch" data-on="slk">
@@ -711,6 +755,39 @@ function celebrate(el){
     s.style.setProperty("--dy",(-80-Math.random()*160)+"px");s.style.setProperty("--r",(Math.random()*120-60)+"deg");
     document.body.appendChild(s);setTimeout(()=>s.remove(),1500);}
 }
+
+/* ---------- love intro ---------- */
+(function(){
+  const love=document.getElementById("love"), yes=document.getElementById("loveYes"), no=document.getElementById("loveNo");
+  document.body.classList.add("locked");
+  for(let i=0;i<16;i++){const h=document.createElement("span");h.className="bg-heart";h.textContent="♥";h.setAttribute("aria-hidden","true");
+    h.style.left=(Math.random()*100)+"%";h.style.setProperty("--s",(14+Math.random()*26)+"px");
+    h.style.setProperty("--d",(7+Math.random()*8)+"s");h.style.setProperty("--delay",(-Math.random()*12)+"s");love.prepend(h);}
+  try{yes.focus({preventScroll:true});}catch(e){}
+  const lines=["No","Are you sure?","Sure ka na ba?","Weh?","Pleaseee","Wag naman","Last chance!","Click Yes na ♡"];
+  let n=0, yesSize=1.15;
+  function dodge(e){
+    if(e) e.preventDefault();
+    const r=no.getBoundingClientRect();
+    if(!no.classList.contains("flying")){no.style.left=r.left+"px";no.style.top=r.top+"px";no.classList.add("flying");void no.offsetWidth;}
+    n=Math.min(n+1,lines.length-1); no.textContent=lines[n];
+    const w=no.offsetWidth,h=no.offsetHeight,pad=16;
+    let x,y,tries=0;
+    do{ x=pad+Math.random()*Math.max(0,innerWidth-w-pad*2); y=pad+Math.random()*Math.max(0,innerHeight-h-pad*2); tries++; }
+    while(tries<20 && Math.hypot(x-r.left,y-r.top)<150);
+    no.style.left=x+"px"; no.style.top=y+"px";
+    no.classList.remove("dodge"); void no.offsetWidth; no.classList.add("dodge");
+    yesSize=Math.min(yesSize+.18,2.4); yes.style.fontSize=yesSize+"rem"; yes.style.padding=(14+n*3)+"px "+(38+n*8)+"px";
+  }
+  no.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")dodge();});
+  no.addEventListener("pointerdown",dodge);
+  no.addEventListener("click",dodge);
+  yes.addEventListener("click",()=>{
+    celebrate(yes); setTimeout(()=>celebrate(yes),250);
+    love.classList.add("leaving");
+    setTimeout(()=>{love.hidden=true;document.body.classList.remove("locked");},calm?50:900);
+  });
+})();
 
 /* ---------- view switcher ---------- */
 const sw=document.getElementById("switch");

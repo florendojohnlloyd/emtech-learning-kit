@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="EmTech Self-Learning Kit and Learning Activity Sheet on comparing online platforms, by Ella Lerishe Ramirez.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z' fill='%23D65D8B'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>EmTech Learning Kit · Online Platforms</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: one learning kit with a sticky two-button switcher — "Self-Learning Kit" (a storybook of pages) and "Learning Activity Sheet" (a clipped worksheet). Soft petal pink, mauve as the quiet second accent. */
+:root{
+  --desk:#FBF3F6;        /* petal-white ground */
+  --paper:#FFFFFF;
+  --ink:#3A2030;         /* plum-brown ink */
+  --muted:#8C6A7C;
+  --rose:#D65D8B;        /* main pink, used for actions & highlights */
+  --mauve:#B57A98;       /* quiet second accent */
+  --blush:#FDE8F0;       /* pink tint */
+  --petal:#F7E6EE;       /* softer tint */
+  --line:#F0DCE5;
+  --cover-a:#FFE1EC; --cover-b:#FFF4F8;
+  --ok:#2E9C6E; --bad:#D0465E;
+  --f-display:"Fredoka","Segoe UI Rounded","Segoe UI",system-ui,sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --shadow:0 1px 0 rgba(58,32,48,.04), 0 22px 44px -24px rgba(196,90,135,.42);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#1B1016; --paper:#26161F; --ink:#F8E9F0; --muted:#C9A3B5; --rose:#F28DB2; --mauve:#D9A3BF;
+  --blush:#3D1F2D; --petal:#33202A; --line:#46293A; --cover-a:#43202F; --cover-b:#2B1822;
+  --ok:#62D3A0; --bad:#FF8CA0; --shadow:0 22px 44px -24px rgba(0,0,0,.75); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --desk:#1B1016; --paper:#26161F; --ink:#F8E9F0; --muted:#C9A3B5; --rose:#F28DB2; --mauve:#D9A3BF;
+  --blush:#3D1F2D; --petal:#33202A; --line:#46293A; --cover-a:#43202F; --cover-b:#2B1822;
+  --ok:#62D3A0; --bad:#FF8CA0; --shadow:0 22px 44px -24px rgba(0,0,0,.75); color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--desk);color:var(--ink);font:400 16.5px/1.7 var(--f-body);
+  background-image:radial-gradient(var(--line) 1px,transparent 1.5px);background-size:22px 22px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--desk)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0;font-weight:600}
+p{margin:0}
+a{color:var(--rose)}
+.label{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.hand{font-family:var(--f-hand);font-size:1.35rem;line-height:1.2}
+.hl{background:linear-gradient(transparent 62%,var(--blush) 62%);padding:0 4px}
+
+/* ===== switcher ===== */
+.switchbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-block:14px;display:flex;justify-content:center;
+  background:linear-gradient(var(--desk) 70%,transparent)}
+.switch{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px;
+  box-shadow:0 10px 26px -16px rgba(196,90,135,.6);width:min(520px,100%)}
+.switch .pillbg{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;
+  background:linear-gradient(120deg,var(--rose),var(--mauve));transition:transform .5s cubic-bezier(.5,1.6,.4,1)}
+.switch[data-on="las"] .pillbg{transform:translateX(100%)}
+.switch button{position:relative;z-index:1;background:none;box-shadow:none;color:var(--muted);border-radius:999px;padding:10px 8px;
+  display:flex;gap:8px;align-items:center;justify-content:center;font:600 .95rem var(--f-display);transition:color .3s}
+.switch button[aria-selected="true"]{color:#fff}
+.switch button:hover{transform:none}
+.switch svg{flex:none}
+@media (max-width:420px){.switch button{font-size:.82rem;gap:5px}.switch svg{display:none}}
+
+.view{max-width:860px;margin:18px auto 0}
+.view.enter{animation:flipIn .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center}
+@keyframes flipIn{from{opacity:0;transform:perspective(1400px) rotateY(-14deg) translateX(30px)}to{opacity:1;transform:none}}
+
+/* ===== shared controls ===== */
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:600 .95rem var(--f-display);border:0;border-radius:999px;padding:10px 22px;cursor:pointer;color:#fff;
+  background:linear-gradient(120deg,var(--rose),var(--mauve));box-shadow:0 8px 18px -10px var(--rose);transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 22px -10px var(--rose)}
+button.ghost{background:transparent;color:var(--rose);border:1.5px solid var(--rose);box-shadow:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+.score{font-family:var(--f-display);font-weight:600;font-size:1.05rem;color:var(--rose)}
+textarea,select,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;transition:border-color .2s}
+textarea:focus,select:focus,input[type=text]:focus{border-color:var(--rose)}
+textarea{min-height:84px;resize:vertical}
+input[type=checkbox],input[type=radio]{accent-color:var(--rose)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--petal);font-family:var(--f-display);color:var(--ink);font-weight:600}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--blush) 40%,transparent)}
+tr:last-child td{border-bottom:0}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:.9rem}
+.key div{background:var(--petal);border-radius:10px;padding:8px 12px;font-weight:600}
+.stack{display:flex;flex-direction:column;gap:14px}
+.next{align-self:flex-start;display:inline-flex;gap:8px;align-items:center}
+.author{display:flex;align-items:center;gap:14px}
+.author .av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--mauve));display:grid;place-items:center;color:#fff;font:700 1.1rem var(--f-display);flex:none}
+.author .who{display:flex;flex-direction:column;line-height:1.25}
+.author .who .hand{color:var(--ink);font-size:1.7rem}
+.author .who small{color:var(--muted);font-weight:600}
+
+/* ===================== SELF-LEARNING KIT ===================== */
+.book{display:flex;flex-direction:column;gap:40px}
+.book h2{font-size:clamp(1.7rem,4.4vw,2.3rem)}
+.book h3{font-size:1.18rem;margin-top:6px;color:var(--mauve)}
+.sheet{position:relative;background:var(--paper);border-radius:6px 22px 22px 6px;box-shadow:var(--shadow);
+  padding:30px clamp(20px,6vw,64px) 22px clamp(28px,7vw,72px);display:flex;flex-direction:column;gap:18px}
+.sheet::before{content:"";position:absolute;left:14px;top:18px;bottom:18px;border-left:2px dashed var(--line)}
+.ribbon{position:absolute;top:-6px;right:34px;width:26px;height:58px;background:var(--rose);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);transform-origin:top center}
+.runhead{display:flex;justify-content:space-between;gap:12px;color:var(--muted);border-bottom:1px solid var(--line);padding:0 40px 10px 0;flex-wrap:wrap}
+.folio{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;gap:10px}
+.folio b{font-family:var(--f-display);font-size:1rem;color:#fff;background:var(--mauve);border-radius:999px;min-width:32px;height:32px;display:inline-grid;place-items:center}
+.part-tag{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:var(--petal);color:var(--rose);padding:6px 14px;border-radius:999px}
+.part-tag::before{content:"✦"}
+
+.cover{background:linear-gradient(150deg,var(--cover-a) 0%,var(--cover-b) 60%,var(--paper) 100%);min-height:640px;overflow:hidden;border-radius:6px 28px 28px 6px}
+.cover::before{border-left-color:var(--rose);opacity:.35}
+.cover-body{display:flex;flex-direction:column;gap:18px;margin-top:30px;position:relative;z-index:1}
+.cover h1{font-size:clamp(2.5rem,8.4vw,4.6rem);font-weight:700;letter-spacing:-.01em;
+  background:linear-gradient(100deg,var(--ink) 0%,var(--mauve) 35%,var(--rose) 50%,var(--mauve) 65%,var(--ink) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .sub{font-size:1.15rem;max-width:36ch;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font:600 .8rem var(--f-display);color:var(--mauve)}
+.comp{background:color-mix(in srgb,var(--paper) 80%,transparent);border:1px solid var(--line);border-radius:18px;padding:16px 20px;max-width:54ch;font-size:.96rem}
+.comp .label{color:var(--rose)}
+.float{position:absolute;pointer-events:none;z-index:0}
+.float svg{display:block}
+
+.toc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.toc li a{display:flex;align-items:baseline;gap:10px;padding:10px 6px;color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--line);border-radius:8px;transition:background .2s,padding .2s}
+.toc li a:hover{background:var(--petal);padding-left:14px}
+.toc .dots{flex:1;min-width:10px}
+.toc .pg{font-family:var(--f-display);color:var(--rose);font-weight:600}
+.note{background:var(--petal);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.note.rose{background:var(--blush)}
+.note .label{color:var(--mauve)} .note.rose .label{color:var(--rose)}
+ol.obj{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.plat{border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--paper)}
+.plat .num{font:600 .74rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+.plat h3{margin:0;font-size:1.08rem;color:var(--ink)}
+.plat .ex{font-size:.9rem;color:var(--muted)}
+.plat .ex b{color:var(--ink)}
+.plat .ico{width:40px;height:40px;border-radius:12px;background:var(--blush);display:grid;place-items:center;color:var(--rose)}
+.plat:nth-child(even) .ico{background:var(--petal);color:var(--mauve)}
+.q{border-bottom:1px dashed var(--line);padding-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.q p{font-weight:600}
+.q .n{font-family:var(--f-display);color:var(--rose);margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.opts label{display:flex;gap:8px;align-items:flex-start;padding:8px 12px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:.94rem;transition:border-color .2s,background .2s,transform .15s}
+.opts label:hover{border-color:var(--rose);background:var(--petal)}
+.opts label:active{transform:scale(.98)}
+.opts input{margin-top:5px}
+.opts label.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.opts label.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.match{display:grid;grid-template-columns:1fr minmax(160px,220px);gap:8px 14px;align-items:center}
+.venn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.venn .col{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.venn .a{background:var(--blush)} .venn .b{background:linear-gradient(90deg,var(--blush),var(--petal))} .venn .c{background:var(--petal)}
+.venn h3{font-size:1rem;margin:0;text-align:center;color:var(--ink)}
+@media (max-width:640px){.venn,.match{grid-template-columns:1fr}}
+.refs{font-size:.9rem;display:flex;flex-direction:column;gap:6px;padding-left:1.2em;margin:0}
+.team{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:.95rem}
+.team dt{color:var(--muted);font-weight:600} .team dd{margin:0;font-weight:800}
+
+/* ===================== ACTIVITY SHEET ===================== */
+.ws{background:var(--paper);border-radius:22px;box-shadow:var(--shadow);position:relative;margin-top:34px;
+  padding:44px clamp(20px,6vw,60px) 32px;display:flex;flex-direction:column;gap:26px}
+.ws .clip{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:130px;height:40px;border-radius:12px 12px 8px 8px;
+  background:linear-gradient(180deg,var(--rose),var(--mauve));box-shadow:0 6px 12px -6px rgba(0,0,0,.4)}
+.ws .clip::after{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:10px;border-radius:6px;background:var(--desk)}
+.ws h1{font-size:clamp(1.9rem,5.4vw,2.8rem)}
+.ws h2{font-size:1.45rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ws h2 .pill{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;background:var(--blush);color:var(--rose);border-radius:999px;padding:4px 12px}
+.ws h3{font-size:1.08rem;color:var(--mauve)}
+.ws section{display:flex;flex-direction:column;gap:14px}
+.ws section+section{border-top:2px dashed var(--line);padding-top:24px}
+.ws .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted)}
+.ws .title{display:flex;flex-direction:column;gap:8px}
+.ws .title .k{color:var(--rose)}
+.ws .idform{display:grid;grid-template-columns:2fr 1.4fr 1fr .8fr;gap:10px}
+.ws .idform label{display:flex;flex-direction:column;gap:4px;font:600 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:640px){.ws .idform{grid-template-columns:1fr 1fr}}
+.ws .meta{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;background:var(--petal);border-radius:18px;padding:18px 20px;margin:0}
+.ws .meta dt{font:600 .8rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--rose);padding-top:3px}
+.ws .meta dd{margin:0;min-width:0}
+@media (max-width:560px){.ws .meta{grid-template-columns:1fr}.ws .meta dd{padding-bottom:6px}}
+.ws .checks{display:flex;flex-wrap:wrap;gap:6px 16px}
+.ws .checks label{display:flex;gap:6px;align-items:center}
+.ws ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.ws .concept{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ws .concept div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0;font-size:.94rem}
+.ws .concept b{font-family:var(--f-display);font-weight:600;display:block;margin-bottom:2px}
+.ws .tip{background:var(--blush);border-radius:16px;padding:14px 18px}
+.ws .tip .label{color:var(--rose)}
+.ws .items{display:flex;flex-direction:column;gap:10px}
+.ws .item{display:grid;grid-template-columns:1fr minmax(170px,230px);gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.ws .item b{font-family:var(--f-display);color:var(--rose);margin-right:6px}
+@media (max-width:600px){.ws .item{grid-template-columns:1fr}}
+.ws td input[type=text]{padding:6px 10px}
+.ws table{min-width:620px}
+.ws .case{border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ws .case .tag{align-self:flex-start;background:var(--petal);color:var(--rose);border-radius:999px;padding:3px 12px}
+.ws .refl{display:grid;gap:10px}
+.ws .refl label{font-weight:700}
+.ws .sign{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.ws .sign .who{display:flex;flex-direction:column;gap:2px}
+.ws .sign small{color:var(--muted);font-weight:600}
+.ws .sign .hand{font-size:1.6rem}
+
+/* confetti */
+.burst{position:fixed;pointer-events:none;z-index:50;font-size:20px;color:var(--rose);animation:fly 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+.burst:nth-child(odd){color:var(--mauve)}
+@keyframes fly{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.1);opacity:0}}
+
+/* ===== motion ===== */
+@media (prefers-reduced-motion:no-preference){
+  .ribbon{animation:sway 4s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+  @supports (animation-timeline: view()){
+    .sheet{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes rise{from{transform:translateY(40px) rotate(-.6deg);opacity:.35}to{transform:none;opacity:1}}
+  }
+  .cover h1{animation:shimmer 6s ease-in-out infinite}
+  @keyframes shimmer{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+  .float{animation:bob 6s ease-in-out infinite}
+  .float:nth-child(2){animation-duration:7.5s;animation-delay:-2s}
+  .float:nth-child(3){animation-duration:5.5s;animation-delay:-1s}
+  .float:nth-child(4){animation-duration:8s;animation-delay:-3s}
+  .float:nth-child(5){animation-duration:6.5s;animation-delay:-4s}
+  .float:nth-child(6){animation-duration:9s;animation-delay:-1.5s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(8deg)}}
+  .twinkle,.sparkle{display:inline-block;animation:tw 2.4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7) rotate(30deg)}}
+  .plat,.ws .concept div{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,border-color .25s}
+  .plat:hover,.ws .concept div:hover{transform:translateY(-5px) rotate(-.6deg);border-color:var(--rose);box-shadow:0 16px 30px -18px rgba(196,90,135,.5)}
+  .opts label.wrong{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .ws .clip{animation:wig 5s ease-in-out infinite}
+  @keyframes wig{0%,90%,100%{transform:translateX(-50%) rotate(0)}94%{transform:translateX(-50%) rotate(-4deg)}97%{transform:translateX(-50%) rotate(3deg)}}
+  .switch button svg{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+  .switch button:hover svg{transform:rotate(-10deg) scale(1.15)}
+}
+@media (prefers-reduced-motion:reduce){.view.enter{animation:none}.switch .pillbg{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="switchbar" aria-label="Choose material">
+  <div class="switch" role="tablist" id="switch" data-on="slk">
+    <span class="pillbg" aria-hidden="true"></span>
+    <button role="tab" id="tab-slk" aria-controls="slk" aria-selected="true" data-go="slk">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg>
+      Self-Learning Kit</button>
+    <button role="tab" id="tab-las" aria-controls="las" aria-selected="false" data-go="las">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h4"/></svg>
+      Learning Activity Sheet</button>
+  </div>
+</nav>
+
+<!-- ============ SELF-LEARNING KIT ============ -->
+<div class="view" id="slk" role="tabpanel" aria-labelledby="tab-slk">
+<main class="book">
+
+<section class="sheet cover" id="cover">
+  <div class="float" style="top:70px;right:8%" aria-hidden="true"><svg width="54" height="50" viewBox="0 0 24 22"><path d="M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="var(--rose)" opacity=".7"/></svg></div>
+  <div class="float" style="top:190px;right:22%" aria-hidden="true"><svg class="twinkle" width="30" height="30" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="var(--mauve)"/></svg></div>
+  <div class="float" style="bottom:150px;right:6%" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="var(--mauve)" stroke-width="2" stroke-dasharray="4 8" opacity=".6"/><circle cx="60" cy="60" r="26" fill="var(--blush)"/><circle cx="60" cy="60" r="10" fill="var(--rose)" opacity=".8"/></svg></div>
+  <div class="float" style="bottom:90px;right:34%" aria-hidden="true"><svg class="twinkle" width="20" height="20" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="var(--rose)"/></svg></div>
+  <div class="float" style="top:120px;right:40%" aria-hidden="true"><svg width="26" height="24" viewBox="0 0 24 22"><path d="M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="var(--mauve)" opacity=".55"/></svg></div>
+  <div class="float" style="bottom:240px;right:26%" aria-hidden="true"><svg width="64" height="44" viewBox="0 0 64 44"><path d="M18 40h32a12 12 0 0 0 0-24 16 16 0 0 0-30-4A12 12 0 0 0 18 40z" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/></svg></div>
+
+  <div class="runhead label"><span>Senior High School · Core Subject</span><span>Quarter 1 · Module 1</span></div>
+  <div class="cover-body">
+    <span class="label" style="color:var(--rose)"><span class="sparkle">✦</span> Self-Learning Kit</span>
+    <h1>Empowerment Technologies</h1>
+    <p class="sub">Choosing the Right Online Platform: Comparing Sites, Tools and Content for Learning Tasks</p>
+    <div class="chips"><span class="chip">Grade 11/12</span><span class="chip">ICT for Professional Tracks</span><span class="chip">Week 1–2</span></div>
+    <div class="comp"><span class="label">Most Essential Learning Competency</span><br>
+      Compare and contrast the nuances of varied online platforms, sites, and content to best achieve specific class objectives or address situational challenges.<br>
+      <span class="label" style="color:var(--mauve)">CS_ICT11/12-ICTPT-Ia-b-1</span></div>
+    <div class="author"><span class="av" aria-hidden="true">ER</span><span class="who"><small>Written &amp; designed by</small><span class="hand">Ella Lerishe Ramirez</span></span></div>
+  </div>
+  <div class="ribbon" aria-hidden="true"></div>
+</section>
+
+<section class="sheet" id="team">
+  <div class="runhead label"><span>EmTech · Self-Learning Kit</span><span>About this Kit</span></div>
+  <h2>Development Team of the Module</h2>
+  <dl class="team">
+    <dt>Writer</dt><dd>Ella Lerishe Ramirez</dd>
+    <dt>Layout &amp; Design</dt><dd>Ella Lerishe Ramirez</dd>
+    <dt>Subject</dt><dd>Empowerment Technologies (EmTech)</dd>
+    <dt>Quarter / Module</dt><dd>Quarter 1 · Module 1</dd>
+  </dl>
+  <div class="note"><span class="label">Introductory message for the learner</span>
+    <p>Welcome to Empowerment Technologies! This Self-Learning Kit was made to help you learn at your own pace, at home or in school. Read every part carefully, answer the activities honestly, and use the answer key only after you finish. You can do this!</p></div>
+  <div class="note rose"><span class="label">Parts of this kit</span>
+    <p><b>What I Need to Know</b> tells you the goals. <b>What I Know</b> checks what you already know. <b>What's In</b> links today's lesson to the past one. <b>What's New</b> opens the lesson with a situation. <b>What Is It</b> explains the lesson. <b>What's More</b> gives practice. <b>What I Have Learned</b> sums it up. <b>What I Can Do</b> applies it to real life. <b>Assessment</b> measures your learning. After the kit, answer the <b>Learning Activity Sheet</b> using the button at the top.</p></div>
+  <div class="folio label"><span>About this Kit</span><b>i</b></div>
+</section>
+
+<section class="sheet" id="contents">
+  <div class="runhead label"><span>EmTech · Self-Learning Kit</span><span>Contents</span></div>
+  <h2>What's <span class="hl">inside</span></h2>
+  <ol class="toc">
+    <li><a href="#need"><span>What I Need to Know</span><span class="dots"></span><span class="pg">1</span></a></li>
+    <li><a href="#know"><span>What I Know · Pre-test</span><span class="dots"></span><span class="pg">2</span></a></li>
+    <li><a href="#in"><span>What's In · Review</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li><a href="#new"><span>What's New · Situation</span><span class="dots"></span><span class="pg">4</span></a></li>
+    <li><a href="#is"><span>What Is It · Discussion</span><span class="dots"></span><span class="pg">5</span></a></li>
+    <li><a href="#nuance"><span>What Is It · Comparing the Nuances</span><span class="dots"></span><span class="pg">6</span></a></li>
+    <li><a href="#more"><span>What's More · Activities</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li><a href="#learned"><span>What I Have Learned</span><span class="dots"></span><span class="pg">8</span></a></li>
+    <li><a href="#do"><span>What I Can Do · Performance Task</span><span class="dots"></span><span class="pg">9</span></a></li>
+    <li><a href="#assess"><span>Assessment · Post-test</span><span class="dots"></span><span class="pg">10</span></a></li>
+    <li><a href="#add"><span>Additional Activity</span><span class="dots"></span><span class="pg">11</span></a></li>
+    <li><a href="#keys"><span>Answer Key &amp; References</span><span class="dots"></span><span class="pg">12</span></a></li>
+  </ol>
+  <div class="folio label"><span>Contents</span><b>ii</b></div>
+</section>
+
+<section class="sheet" id="need">
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="runhead label"><span>EmTech · Module 1</span><span>What I Need to Know</span></div>
+  <span class="part-tag label">Part 1</span>
+  <h2>What I Need to <span class="hl">Know</span></h2>
+  <p>Every day you use the internet to chat, watch, search, and do schoolwork. But not every website or app fits every task. A group report is easier on a cloud document than in a chat thread. A barangay event map works better on a mapping tool than in a slide deck. This module helps you look closely at online platforms, see how they differ in purpose, features, audience, and cost, and choose the right one for a class objective or a real-life problem.</p>
+  <div class="note"><span class="label">Learning objectives</span>
+    <p>After going through this kit, you should be able to:</p>
+    <ol class="obj">
+      <li>identify the major categories of online platforms and give examples of each;</li>
+      <li>describe the features, strengths, and limits of each platform category;</li>
+      <li>compare and contrast platforms using criteria such as purpose, audience, collaboration, cost, accessibility, and privacy; and</li>
+      <li>select and justify the most suitable platform to achieve a class objective or solve a situational challenge.</li>
+    </ol></div>
+  <div class="folio label"><span>What I Need to Know</span><b>1</b></div>
+</section>
+
+<section class="sheet" id="know">
+  <div class="runhead label"><span>EmTech · Module 1</span><span>What I Know</span></div>
+  <span class="part-tag label">Part 2 · Pre-test</span>
+  <h2>What I <span class="hl">Know</span></h2>
+  <p><b>Directions:</b> Choose the letter of the best answer. Click <i>Check my answers</i> when done.</p>
+  <div class="stack" data-quiz="pre"></div>
+  <div class="btnrow"><button data-check="pre">Check my answers</button><button class="ghost" data-reset="pre">Try again</button><span class="score" data-score="pre" aria-live="polite"></span></div>
+  <div class="folio label"><span>What I Know</span><b>2</b></div>
+</section>
+
+<section class="sheet" id="in">
+  <div class="runhead label"><span>EmTech · Module 1</span><span>What's In</span></div>
+  <span class="part-tag label">Part 3 · Review</span>
+  <h2>What's <span class="hl">In</span></h2>
+  <p>In your earlier lessons you learned about the <b>World Wide Web</b> and its versions. Let's recall them. Match each description to the correct term.</p>
+  <div class="match" id="matchBox">
+    <span>1. Static, "read-only" pages; users can only view content.</span>
+    <select id="m1" data-ans="Web 1.0"><option value="">Choose…</option><option>Web 1.0</option><option>Web 2.0</option><option>Web 3.0</option><option>Convergence</option><option>Social Media</option></select>
+    <span>2. Dynamic, "read-write" web where users create and share content.</span>
+    <select id="m2" data-ans="Web 2.0"><option value="">Choose…</option><option>Web 1.0</option><option>Web 2.0</option><option>Web 3.0</option><option>Convergence</option><option>Social Media</option></select>
+    <span>3. Semantic web where machines understand and personalize information.</span>
+    <select id="m3" data-ans="Web 3.0"><option value="">Choose…</option><option>Web 1.0</option><option>Web 2.0</option><option>Web 3.0</option><option>Convergence</option><option>Social Media</option></select>
+    <span>4. Merging of different technologies into one device, like a smartphone.</span>
+    <select id="m4" data-ans="Convergence"><option value="">Choose…</option><option>Web 1.0</option><option>Web 2.0</option><option>Web 3.0</option><option>Convergence</option><option>Social Media</option></select>
+    <span>5. Websites and apps that let people create, co-create, and exchange content.</span>
+    <select id="m5" data-ans="Social Media"><option value="">Choose…</option><option>Web 1.0</option><option>Web 2.0</option><option>Web 3.0</option><option>Convergence</option><option>Social Media</option></select>
+  </div>
+  <div class="btnrow"><button id="checkMatch">Check matching</button><span class="score" id="matchScore" aria-live="polite"></span></div>
+  <div class="folio label"><span>What's In</span><b>3</b></div>
+</section>
+
+<section class="sheet" id="new">
+  <div class="runhead label"><span>EmTech · Module 1</span><span>What's New</span></div>
+  <span class="part-tag label">Part 4 · Situation</span>
+  <h2>What's <span class="hl">New</span></h2>
+  <div class="note rose"><span class="label">Read the situation</span>
+    <p>Your teacher in Earth and Life Science gives your group of five a task: <b>"Make a campaign about flood-prone areas in your barangay. Present it to the class on Friday and share it with the community."</b></p>
+    <p>Your groupmates suggest different tools. Mia wants to make everything in a Facebook post. Carlo prefers a PowerPoint saved on his laptop. Jessa says Google Slides so everyone can edit. Paolo wants to pin the flood zones on Google My Maps. Rina says a free Google Sites page can hold all of it.</p></div>
+  <h3>Think about it</h3>
+  <ol class="obj">
+    <li>Which suggestion lets all five members work at the same time from different homes?</li>
+    <li>Which tool shows <i>where</i> the flood zones are most clearly?</li>
+    <li>Which platform reaches the community fastest? What is its weakness?</li>
+    <li>Is one platform enough, or should the group combine several? Why?</li>
+  </ol>
+  <label for="newAns" class="label" style="color:var(--muted)">Your answers</label>
+  <textarea id="newAns" placeholder="Write your thoughts here…"></textarea>
+  <p class="hand" style="color:var(--rose)">Keep your answers ♡ you'll revisit them at the end!</p>
+  <div class="folio label"><span>What's New</span><b>4</b></div>
+</section>
+
+<section class="sheet" id="is">
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="runhead label"><span>EmTech · Module 1</span><span>What Is It</span></div>
+  <span class="part-tag label">Part 5 · Discussion</span>
+  <h2>What Is <span class="hl">It</span></h2>
+  <p>An <b>online platform</b> is a website, web service, or app that gives users a space and tools to create, store, share, or interact with content over the internet. Platforms are grouped by their <b>main purpose</b>. Knowing the category helps you pick a tool quickly.</p>
+  <div class="grid">
+    <article class="plat"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M12 20c.5-2.5 2.5-4 5-4s4.5 1.5 5 4"/></svg></span><span class="num">Category A</span><h3>Social Media</h3><p>Websites and apps that let users create, share, and react to content and build communities.</p>
+      <p class="ex"><b>Types:</b> social networks (Facebook), media sharing (YouTube, Instagram, TikTok), microblogging (X/Twitter, Threads), bookmarking (Pinterest), social news (Reddit), blogs &amp; forums (Blogger, Medium, Tumblr).</p></article>
+    <article class="plat"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></span><span class="num">Category B</span><h3>Presentation &amp; Visualization</h3><p>Tools for making slides, infographics, posters, and animated explainers that show ideas visually.</p>
+      <p class="ex"><b>Examples:</b> Google Slides, PowerPoint Online, Canva, Prezi, Powtoon, SlideShare, Piktochart.</p></article>
+    <article class="plat"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5-1.5A4.5 4.5 0 0 0 7 18z"/></svg></span><span class="num">Category C</span><h3>Cloud Computing &amp; Storage</h3><p>Storing files and running apps on remote servers you reach through the internet, so files are available on any device.</p>
+      <p class="ex"><b>Examples:</b> Google Drive, Microsoft OneDrive, Dropbox, iCloud, Google Docs/Sheets.</p></article>
+    <article class="plat"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg></span><span class="num">Category D</span><h3>File Management</h3><p>Storing, naming, sorting, converting, compressing, and handling computer files.</p>
+      <p class="ex"><b>Examples:</b> iLovePDF, Smallpdf, Zamzar, CloudConvert, WeTransfer, online ZIP tools.</p></article>
+    <article class="plat"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="num">Category E</span><h3>Mapping</h3><p>Web mapping apps that show locations, routes, and data on a map; some let users add and edit places.</p>
+      <p class="ex"><b>Examples:</b> Google Maps &amp; My Maps (by Google), OpenStreetMap (collaborative open-content map), Waze, Google Earth.</p></article>
+    <article class="plat"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><span class="num">Category F</span><h3>Web Page Creation</h3><p>Site builders that let you publish a website with templates and drag-and-drop editing, often without coding.</p>
+      <p class="ex"><b>Examples:</b> Google Sites, Wix, WordPress, Weebly, Blogger, Squarespace.</p></article>
+    <article class="plat"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="num">Category G</span><h3>Learning Management Systems</h3><p>Online classrooms for posting lessons, collecting work, giving quizzes, and recording grades.</p>
+      <p class="ex"><b>Examples:</b> Google Classroom, Moodle, Microsoft Teams for Education, Canvas, Schoology.</p></article>
+    <article class="plat"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span><span class="num">Category H</span><h3>Communication &amp; Video Conferencing</h3><p>Real-time chat, voice, and video meetings for classes and groups.</p>
+      <p class="ex"><b>Examples:</b> Google Meet, Zoom, Microsoft Teams, Messenger, Discord.</p></article>
+  </div>
+  <div class="folio label"><span>What Is It</span><b>5</b></div>
+</section>
+
+<section class="sheet" id="nuance">
+  <div class="runhead label"><span>EmTech · Module 1</span><span>What Is It (continued)</span></div>
+  <span class="part-tag label">Part 5 · Comparing the Nuances</span>
+  <h2>Same task, <span class="hl">different platforms</span></h2>
+  <p>A <b>nuance</b> is a small but important difference. Two platforms can both "share files" or "show slides," yet differ in who can edit, how much it costs, whether it works offline, and who sees the content. Use these <b>seven criteria</b> when you compare:</p>
+  <div class="grid">
+    <div class="plat"><span class="num">Criterion 1</span><h3>Purpose</h3><p class="ex">What is the platform mainly built for? Sharing, storing, presenting, mapping, publishing, teaching?</p></div>
+    <div class="plat"><span class="num">Criterion 2</span><h3>Audience &amp; reach</h3><p class="ex">Is it for a small group (class) or the public? How many people will see it?</p></div>
+    <div class="plat"><span class="num">Criterion 3</span><h3>Collaboration</h3><p class="ex">Can many users edit at the same time? Is there version history and commenting?</p></div>
+    <div class="plat"><span class="num">Criterion 4</span><h3>Cost &amp; limits</h3><p class="ex">Is it free? What does the free plan limit (storage, watermark, export, ads)?</p></div>
+    <div class="plat"><span class="num">Criterion 5</span><h3>Accessibility</h3><p class="ex">Does it run on phones, on slow data, or offline? Is it easy for beginners?</p></div>
+    <div class="plat"><span class="num">Criterion 6</span><h3>Privacy &amp; security</h3><p class="ex">Who can see the content? Can you control sharing settings? Is personal data protected?</p></div>
+    <div class="plat"><span class="num">Criterion 7</span><h3>Content format</h3><p class="ex">Text, image, video, map, slides, or web page? Does it fit what you need to show?</p></div>
+  </div>
+  <h3>Comparison table</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Category</th><th>Best for</th><th>Strength</th><th>Limitation</th><th>Collaboration</th></tr></thead>
+    <tbody>
+      <tr><td>Social media</td><td>Spreading announcements, campaigns, quick feedback</td><td>Wide reach, fast, free</td><td>Distracting; content gets buried; privacy risks; fake news spreads</td><td>Comments and shares, not co-editing</td></tr>
+      <tr><td>Blog</td><td>Longer reflections, tutorials, journals</td><td>Organized posts, searchable, personal voice</td><td>Needs regular updating; smaller audience at first</td><td>Some allow multiple authors</td></tr>
+      <tr><td>Presentation</td><td>Reports and lectures in front of a class</td><td>Visual, structured, templates</td><td>Not for long text; free plans may add watermarks</td><td>Google Slides/Canva: real-time co-editing</td></tr>
+      <tr><td>Cloud storage</td><td>Group files, backups, access on any device</td><td>Anywhere access, version history</td><td>Needs internet; limited free storage</td><td>Strong: shared folders and docs</td></tr>
+      <tr><td>File management</td><td>Converting, merging, compressing files</td><td>Quick and single-purpose</td><td>Uploading private files to unknown sites is risky</td><td>Usually none</td></tr>
+      <tr><td>Mapping</td><td>Showing locations, routes, hazard zones</td><td>Spatial data is easy to understand</td><td>Needs accurate data; learning curve for custom maps</td><td>My Maps and OpenStreetMap allow shared editing</td></tr>
+      <tr><td>Web page creation</td><td>Portfolios, project sites, organization pages</td><td>Combines text, images, video, maps in one place</td><td>Free plans show ads or branded URL; takes time to design</td><td>Google Sites: multiple editors</td></tr>
+      <tr><td>LMS</td><td>Distributing lessons, collecting and grading work</td><td>Organized, private to the class</td><td>Needs account and teacher setup</td><td>Teacher–student; some group features</td></tr>
+      <tr><td>Video conferencing</td><td>Live discussions, online classes</td><td>Real-time talking and screen sharing</td><td>Heavy on data; time limits on free plans</td><td>Live only; little shared editing</td></tr>
+    </tbody></table></div>
+  <div class="note rose"><span class="label">Remember</span><p>There is no single "best" platform. The best choice is the one that matches the <b>objective</b>, the <b>audience</b>, and the <b>situation</b> (time, internet access, budget, privacy). Often you will combine platforms: build in the cloud, present with slides, publish on a site, and promote on social media.</p></div>
+  <div class="folio label"><span>What Is It</span><b>6</b></div>
+</section>
+
+<section class="sheet" id="more">
+  <div class="runhead label"><span>EmTech · Module 1</span><span>What's More</span></div>
+  <span class="part-tag label">Part 6 · Activities</span>
+  <h2>What's <span class="hl">More</span></h2>
+  <h3>Activity 1 · Venn Diagram</h3>
+  <p>Compare and contrast <b>Social Media Platforms</b> and <b>Blogging Platforms</b>. Write their differences on the sides and their similarities in the middle.</p>
+  <div class="venn">
+    <div class="col a"><h3>Social Media</h3><textarea id="vennA" aria-label="Social media only" placeholder="e.g. short posts, fast reach…"></textarea></div>
+    <div class="col b"><h3>Both</h3><textarea id="vennB" aria-label="Similarities" placeholder="e.g. free to use, shares content…"></textarea></div>
+    <div class="col c"><h3>Blogging</h3><textarea id="vennC" aria-label="Blogging only" placeholder="e.g. long-form, organized archive…"></textarea></div>
+  </div>
+  <h3>Activity 2 · Right Tool, Right Task</h3>
+  <p>Read each situation. Choose the <b>most suitable platform category</b>, then explain why in one sentence.</p>
+  <div class="stack" id="scenarios"></div>
+  <div class="btnrow"><button id="checkScen">Check my choices</button><span class="score" id="scenScore" aria-live="polite"></span></div>
+  <div class="folio label"><span>What's More</span><b>7</b></div>
+</section>
+
+<section class="sheet" id="learned">
+  <div class="runhead label"><span>EmTech · Module 1</span><span>What I Have Learned</span></div>
+  <span class="part-tag label">Part 7 · Generalization</span>
+  <h2>What I Have <span class="hl">Learned</span></h2>
+  <p>Complete the sentences to sum up what you learned.</p>
+  <div class="stack">
+    <label for="l1">1. An online platform is…</label><input type="text" id="l1">
+    <label for="l2">2. Three categories of online platforms are…</label><input type="text" id="l2">
+    <label for="l3">3. When I compare platforms, I look at…</label><input type="text" id="l3">
+    <label for="l4">4. A platform can be good for one task but weak for another because…</label><input type="text" id="l4">
+    <label for="l5">5. The next time I do a group project, I will use … because …</label><input type="text" id="l5">
+  </div>
+  <div class="folio label"><span>What I Have Learned</span><b>8</b></div>
+</section>
+
+<section class="sheet" id="do">
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="runhead label"><span>EmTech · Module 1</span><span>What I Can Do</span></div>
+  <span class="part-tag label">Part 8 · Performance Task</span>
+  <h2>What I Can <span class="hl">Do</span></h2>
+  <div class="note"><span class="label">Task: Platform Plan</span>
+    <p>Choose <b>one class objective</b> from any of your subjects this quarter (for example: a science campaign, a research presentation, a reading journal, a business pitch). Make a <b>Platform Plan</b> that uses <b>at least three</b> online platforms from different categories.</p></div>
+  <div class="stack">
+    <label for="d1">Class objective / subject</label><input type="text" id="d1" placeholder="e.g. Present a Dengue Prevention campaign in Earth &amp; Life Science">
+    <label for="d2">Platform 1, its category, and its role in the project</label><input type="text" id="d2" placeholder="e.g. Google Docs (cloud): group writes the script together">
+    <label for="d3">Platform 2, its category, and its role</label><input type="text" id="d3">
+    <label for="d4">Platform 3, its category, and its role</label><input type="text" id="d4">
+    <label for="d5">Why these platforms? Compare them with one platform you decided NOT to use.</label><textarea id="d5"></textarea>
+  </div>
+  <h3>Scoring rubric</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Criteria</th><th>Excellent (5)</th><th>Good (3)</th><th>Needs work (1)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Choice of platforms</b></td><td>Three or more fitting platforms from different categories</td><td>Platforms fit but two are from the same category</td><td>Platforms do not match the objective</td></tr>
+      <tr><td><b>Comparison &amp; justification</b></td><td>Clearly compares strengths and limits using the criteria</td><td>Gives reasons but comparison is shallow</td><td>No clear reasons</td></tr>
+      <tr><td><b>Relevance to objective</b></td><td>Each platform has a clear role toward the objective</td><td>Some roles are unclear</td><td>Roles are missing</td></tr>
+      <tr><td><b>Responsible use</b></td><td>Mentions privacy, credit, and safe sharing settings</td><td>Mentions one of these</td><td>Not mentioned</td></tr>
+    </tbody></table></div>
+  <div class="folio label"><span>What I Can Do · 20 points</span><b>9</b></div>
+</section>
+
+<section class="sheet" id="assess">
+  <div class="runhead label"><span>EmTech · Module 1</span><span>Assessment</span></div>
+  <span class="part-tag label">Part 9 · Post-test</span>
+  <h2><span class="hl">Assessment</span></h2>
+  <p><b>Directions:</b> Choose the letter of the best answer. Compare your score with your pre-test.</p>
+  <div class="stack" data-quiz="post"></div>
+  <div class="btnrow"><button data-check="post">Check my answers</button><button class="ghost" data-reset="post">Try again</button><span class="score" data-score="post" aria-live="polite"></span></div>
+  <div class="folio label"><span>Assessment</span><b>10</b></div>
+</section>
+
+<section class="sheet" id="add">
+  <div class="runhead label"><span>EmTech · Module 1</span><span>Additional Activity</span></div>
+  <span class="part-tag label">Part 10 · Enrichment</span>
+  <h2>Additional <span class="hl">Activity</span></h2>
+  <p>Pick <b>two platforms in the same category</b> (for example Canva vs. Google Slides, Google Drive vs. Dropbox, Wix vs. Google Sites). Use both for a short task, then fill in the comparison below.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Criteria</th><th>Platform A: <input type="text" id="pa" aria-label="Platform A name" style="max-width:160px;padding:4px 8px"></th><th>Platform B: <input type="text" id="pb" aria-label="Platform B name" style="max-width:160px;padding:4px 8px"></th></tr></thead>
+    <tbody>
+      <tr><td>Purpose</td><td><input type="text" id="a1" aria-label="A purpose"></td><td><input type="text" id="b1" aria-label="B purpose"></td></tr>
+      <tr><td>Ease of use</td><td><input type="text" id="a2" aria-label="A ease"></td><td><input type="text" id="b2" aria-label="B ease"></td></tr>
+      <tr><td>Collaboration</td><td><input type="text" id="a3" aria-label="A collaboration"></td><td><input type="text" id="b3" aria-label="B collaboration"></td></tr>
+      <tr><td>Free plan limits</td><td><input type="text" id="a4" aria-label="A cost"></td><td><input type="text" id="b4" aria-label="B cost"></td></tr>
+      <tr><td>Works on phone / slow data</td><td><input type="text" id="a5" aria-label="A access"></td><td><input type="text" id="b5" aria-label="B access"></td></tr>
+      <tr><td>Privacy settings</td><td><input type="text" id="a6" aria-label="A privacy"></td><td><input type="text" id="b6" aria-label="B privacy"></td></tr>
+    </tbody></table></div>
+  <label for="addConc">Conclusion: Which would you recommend to a classmate, and for what kind of task?</label>
+  <textarea id="addConc"></textarea>
+  <div class="folio label"><span>Additional Activity</span><b>11</b></div>
+</section>
+
+<section class="sheet" id="keys">
+  <div class="runhead label"><span>EmTech · Module 1</span><span>Answer Key &amp; References</span></div>
+  <h2>Answer <span class="hl">Key</span></h2>
+  <div class="btnrow"><button class="ghost" id="toggleKey" aria-expanded="false">Show answer key</button></div>
+  <div id="keyBox" hidden class="stack">
+    <h3>What I Know (Pre-test)</h3><div class="key" id="keyPre"></div>
+    <h3>What's In</h3><div class="key"><div>1 · Web 1.0</div><div>2 · Web 2.0</div><div>3 · Web 3.0</div><div>4 · Convergence</div><div>5 · Social Media</div></div>
+    <h3>What's More · Activity 2</h3><div class="key" id="keyScen"></div>
+    <h3>Assessment (Post-test)</h3><div class="key" id="keyPost"></div>
+    <p style="color:var(--muted);font-size:.92rem">Activity 1, What I Have Learned, What I Can Do, and the Additional Activity have open answers. Your teacher will check them using the rubric.</p>
+  </div>
+  <h2 style="margin-top:10px"><span class="hl">References</span></h2>
+  <ul class="refs">
+    <li>Department of Education. <i>Most Essential Learning Competencies: Empowerment Technologies</i> (CS_ICT11/12-ICTPT-Ia-b-1).</li>
+    <li>Innovative Training Works, Inc. (2016). <i>Empowerment Technologies</i>. Rex Book Store.</li>
+    <li><a href="https://www.slideshare.net/slideshow/admshs-emp-techq1m1l2software-application-and-platforms/250706673" target="_blank" rel="noopener">ADM SHS EmpTech Q1 M1 L2: Software Application and Platforms</a> (SlideShare).</li>
+    <li><a href="https://www.slideshare.net/slideshow/empowerment-technologies-quarter-3-module-1/266825750" target="_blank" rel="noopener">Empowerment Technologies Quarter 3 Module 1</a> (SlideShare).</li>
+    <li><a href="https://www.slideshare.net/slideshow/emtech-online-platforms-for-ict-content-developmentpdf/255651998" target="_blank" rel="noopener">EmTech: Online Platforms for ICT Content Development</a> (SlideShare).</li>
+    <li><a href="https://www.slideshare.net/slideshow/empowerment-technologies-online-platforms-for-ict-content-development/86396008" target="_blank" rel="noopener">Online Platforms for ICT Content Development</a> (SlideShare).</li>
+  </ul>
+  <div class="author"><span class="av" aria-hidden="true">ER</span><span class="who"><small>Prepared by</small><span class="hand">Ella Lerishe Ramirez</span></span></div>
+  <button class="next" data-go="las">Next: Learning Activity Sheet →</button>
+  <div class="folio label"><span>Answer Key &amp; References</span><b>12</b></div>
+</section>
+</main>
+</div>
+
+<!-- ============ LEARNING ACTIVITY SHEET ============ -->
+<div class="view" id="las" role="tabpanel" aria-labelledby="tab-las" hidden>
+<main class="ws">
+  <div class="clip" aria-hidden="true"></div>
+  <div class="top label"><span>Empowerment Technologies · Grade 11/12</span><span>Quarter 1 · Week 1–2</span></div>
+
+  <div class="idform">
+    <label for="las-nm">Name<input type="text" id="las-nm"></label>
+    <label for="las-gs">Grade &amp; Section<input type="text" id="las-gs"></label>
+    <label for="las-dt">Date<input type="text" id="las-dt"></label>
+    <label for="las-sc">Score<input type="text" id="las-sc" placeholder="/ 45"></label>
+  </div>
+
+  <div class="title">
+    <span class="label k"><span class="sparkle">✦</span> Learning Activity Sheet No. 1</span>
+    <h1><span class="hl">Right Platform, Right Purpose</span></h1>
+    <p style="color:var(--muted);font-weight:600">Comparing online platforms, sites, and content for class objectives and situational challenges</p>
+  </div>
+
+  <dl class="meta">
+    <dt>Type of activity</dt>
+    <dd class="checks">
+      <label><input type="checkbox" id="las-t1" checked> Concept Notes</label>
+      <label><input type="checkbox" id="las-t2" checked> Skills: Exercise / Drill</label>
+      <label><input type="checkbox" id="las-t3"> Illustration</label>
+      <label><input type="checkbox" id="las-t4" checked> Performance Task</label>
+      <label><input type="checkbox" id="las-t5"> Formal Theme</label>
+    </dd>
+    <dt>Learning competency</dt>
+    <dd>Compare and contrast the nuances of varied online platforms, sites, and content to best achieve specific class objectives or address situational challenges. <b>(CS_ICT11/12-ICTPT-Ia-b-1)</b></dd>
+    <dt>Learning targets</dt>
+    <dd><ol>
+      <li>I can classify online platforms into their categories.</li>
+      <li>I can compare two platforms using purpose, audience, collaboration, cost, accessibility, and privacy.</li>
+      <li>I can choose and justify the best platform for a given class objective or situation.</li>
+    </ol></dd>
+    <dt>References</dt>
+    <dd>Innovative Training Works, Inc. (2016). <i>Empowerment Technologies</i>. Rex Book Store. · DepEd ADM SHS EmpTech Q1 M1 L2: Software Application and Platforms. · <i>EmTech Self-Learning Kit Q1 M1</i> by Ella Lerishe Ramirez.</dd>
+  </dl>
+
+  <section>
+    <h2>Concept Notes <span class="pill">Read first</span></h2>
+    <p>An <b>online platform</b> is a website, web service, or app where users create, store, share, or interact with content through the internet. Platforms are grouped by their main purpose:</p>
+    <div class="concept">
+      <div><b>Social Media</b>Share content and build communities. <i>Facebook, Instagram, TikTok, YouTube, X, Reddit, Pinterest, blogs.</i></div>
+      <div><b>Presentation &amp; Visualization</b>Show ideas through slides, infographics, and animations. <i>Google Slides, Canva, Prezi, Powtoon.</i></div>
+      <div><b>Cloud Computing</b>Store and edit files online, on any device. <i>Google Drive, OneDrive, Dropbox.</i></div>
+      <div><b>File Management</b>Convert, merge, compress, and send files. <i>iLovePDF, Smallpdf, WeTransfer.</i></div>
+      <div><b>Mapping</b>Show places, routes, and location data. <i>Google Maps/My Maps, OpenStreetMap, Waze.</i></div>
+      <div><b>Web Page Creation</b>Build and publish websites without coding. <i>Google Sites, Wix, WordPress, Weebly.</i></div>
+      <div><b>Learning Management Systems</b>Online classrooms for lessons and grades. <i>Google Classroom, Moodle, Canvas.</i></div>
+      <div><b>Video Conferencing</b>Real-time meetings and classes. <i>Google Meet, Zoom, MS Teams.</i></div>
+    </div>
+    <div class="tip"><span class="label">Comparing the nuances</span>
+      <p>Platforms may look alike but differ in small, important ways. Compare them by <b>purpose</b>, <b>audience &amp; reach</b>, <b>collaboration</b>, <b>cost &amp; limits</b>, <b>accessibility</b>, <b>privacy &amp; security</b>, and <b>content format</b>. The best platform is the one that fits the objective, the audience, and the situation.</p></div>
+  </section>
+
+  <section>
+    <h2>Activity 1 · Sort It Out! <span class="pill">10 pts</span></h2>
+    <p><b>Directions:</b> Identify the <b>category</b> of each online platform. Choose from the list.</p>
+    <div class="items" id="las-a1"></div>
+    <div class="btnrow"><button id="las-chkA1">Check Activity 1</button><span class="score" id="las-a1s" aria-live="polite"></span></div>
+  </section>
+
+  <section>
+    <h2>Activity 2 · Compare &amp; Contrast Chart <span class="pill">15 pts</span></h2>
+    <p><b>Directions:</b> Compare each pair of platforms. Write one <b>similarity</b> and one <b>difference</b>, then tell which one is <b>better for the given class objective</b>. (1 pt each box)</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Platforms</th><th>Class objective</th><th>Similarity</th><th>Difference</th><th>Better choice &amp; why</th></tr></thead>
+      <tbody>
+        <tr><td><b>Facebook</b> vs <b>Blogger</b></td><td>Publish a weekly reading journal</td><td><input type="text" id="las-c1a" aria-label="Similarity 1"></td><td><input type="text" id="las-c1b" aria-label="Difference 1"></td><td><input type="text" id="las-c1c" aria-label="Choice 1"></td></tr>
+        <tr><td><b>Google Slides</b> vs <b>PowerPoint (offline)</b></td><td>Five members make one report from different homes</td><td><input type="text" id="las-c2a" aria-label="Similarity 2"></td><td><input type="text" id="las-c2b" aria-label="Difference 2"></td><td><input type="text" id="las-c2c" aria-label="Choice 2"></td></tr>
+        <tr><td><b>Google Drive</b> vs <b>Messenger</b></td><td>Keep all group files organized until the end of the quarter</td><td><input type="text" id="las-c3a" aria-label="Similarity 3"></td><td><input type="text" id="las-c3b" aria-label="Difference 3"></td><td><input type="text" id="las-c3c" aria-label="Choice 3"></td></tr>
+        <tr><td><b>Google My Maps</b> vs <b>Canva poster</b></td><td>Show the exact locations of evacuation centers</td><td><input type="text" id="las-c4a" aria-label="Similarity 4"></td><td><input type="text" id="las-c4b" aria-label="Difference 4"></td><td><input type="text" id="las-c4c" aria-label="Choice 4"></td></tr>
+        <tr><td><b>Zoom</b> vs <b>Google Classroom</b></td><td>Submit and receive feedback on written outputs</td><td><input type="text" id="las-c5a" aria-label="Similarity 5"></td><td><input type="text" id="las-c5b" aria-label="Difference 5"></td><td><input type="text" id="las-c5c" aria-label="Choice 5"></td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Activity 3 · Situation Solver <span class="pill">20 pts</span></h2>
+    <p><b>Directions:</b> Choose <b>two</b> of the situations below. For each, recommend a combination of at least <b>two platforms</b> and explain your choice using the comparison criteria. Answer in 3–5 sentences. (10 pts each)</p>
+    <div class="case"><span class="tag label">Situation A</span>
+      <p>The Student Council wants to collect ideas from all 600 students for the school's Foundation Day, then announce the final program to parents.</p>
+      <textarea id="las-sA" aria-label="Answer for situation A"></textarea></div>
+    <div class="case"><span class="tag label">Situation B</span>
+      <p>A classmate in a far barangay has weak mobile signal and keeps missing your group's online meetings, but still wants to contribute to the research paper.</p>
+      <textarea id="las-sB" aria-label="Answer for situation B"></textarea></div>
+    <div class="case"><span class="tag label">Situation C</span>
+      <p>Your TLE class runs a small baking business and needs a way to show its products, take orders, and show customers where to pick them up.</p>
+      <textarea id="las-sC" aria-label="Answer for situation C"></textarea></div>
+    <h3>Scoring rubric (per situation)</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Criteria</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
+      <tbody>
+        <tr><td><b>Appropriateness of platforms</b> (×1)</td><td>Platforms fully fit the objective and situation</td><td>Mostly fit</td><td>Partly fit</td><td>Do not fit</td></tr>
+        <tr><td><b>Use of comparison criteria</b> (×1)</td><td>Uses 3+ criteria clearly</td><td>Uses 2 criteria</td><td>Uses 1 criterion</td><td>No criteria</td></tr>
+        <tr><td><b>Clarity &amp; organization</b> (×0.5)</td><td>Clear, complete sentences</td><td>Mostly clear</td><td>Hard to follow in parts</td><td>Unclear</td></tr>
+      </tbody></table></div>
+    <p style="color:var(--muted);font-size:.9rem">Total per situation: 4 + 4 + 2 = 10 points.</p>
+  </section>
+
+  <section>
+    <h2>Reflection <span class="pill">Self-check</span></h2>
+    <div class="refl">
+      <label for="las-r1">I learned that…</label><input type="text" id="las-r1">
+      <label for="las-r2">I realized that…</label><input type="text" id="las-r2">
+      <label for="las-r3">From now on, I will…</label><input type="text" id="las-r3">
+    </div>
+  </section>
+
+  <section>
+    <h2>Answer Key <span class="pill">Teacher</span></h2>
+    <div class="btnrow"><button class="ghost" id="las-tk" aria-expanded="false">Show answer key</button></div>
+    <div id="las-kb" hidden class="stack">
+      <h3>Activity 1</h3><div class="key" id="las-k1"></div>
+      <h3>Activity 2 · Possible answers</h3>
+      <ol style="font-size:.92rem">
+        <li>Both are free and publish content online. Facebook is for short, fast posts; Blogger keeps long, organized entries. <b>Blogger</b> fits a journal.</li>
+        <li>Both make slides. Google Slides allows real-time co-editing online; offline PowerPoint stays on one device. <b>Google Slides</b>.</li>
+        <li>Both can share files. Drive organizes files in folders with version history; Messenger files get buried in chat. <b>Google Drive</b>.</li>
+        <li>Both are visual. My Maps pins exact, zoomable locations; a poster is a static image. <b>Google My Maps</b>.</li>
+        <li>Both support online classes. Zoom is for live meetings; Classroom collects work and returns feedback. <b>Google Classroom</b>.</li>
+      </ol>
+      <h3>Activity 3</h3>
+      <p style="font-size:.92rem">Answers may vary. Sample for A: Google Forms (cloud) to collect ideas and summarize them, then a Facebook Page or Google Sites to announce the program to parents because of wide reach. Check using the rubric.</p>
+    </div>
+  </section>
+
+  <div class="sign">
+    <div class="who"><small>Prepared by</small><span class="hand">Ella Lerishe Ramirez</span><small>EmTech Learning Activity Sheet</small></div>
+    <div class="who" style="text-align:right"><small>Checked by</small><span style="border-bottom:1.5px solid var(--line);min-width:200px;height:30px;display:block"></span><small>Subject Teacher</small></div>
+  </div>
+  <button class="next ghost" data-go="slk">← Back to Self-Learning Kit</button>
+</main>
+</div>
+
+<script>
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function celebrate(el){
+  if(calm) return;
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top;
+  for(let i=0;i<18;i++){const s=document.createElement("span");s.className="burst";s.textContent=i%3?"♥":"✦";
+    s.style.left=cx+"px";s.style.top=cy+"px";s.style.setProperty("--dx",(Math.random()*240-120)+"px");
+    s.style.setProperty("--dy",(-80-Math.random()*160)+"px");s.style.setProperty("--r",(Math.random()*120-60)+"deg");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1500);}
+}
+
+/* ---------- view switcher ---------- */
+const sw=document.getElementById("switch");
+const views={slk:document.getElementById("slk"),las:document.getElementById("las")};
+let current="slk";
+function show(name,{scroll=true,animate=true}={}){
+  if(!views[name]) name="slk";
+  sw.dataset.on=name;
+  sw.querySelectorAll("[role=tab]").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.go===name)));
+  if(name!==current){
+    views[current].hidden=true; views[name].hidden=false;
+    if(animate){views[name].classList.remove("enter");void views[name].offsetWidth;views[name].classList.add("enter");}
+    current=name;
+    if(scroll) window.scrollTo({top:0,behavior:calm?"auto":"smooth"});
+  }
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{
+  const n=b.dataset.go; show(n);
+  try{history.replaceState(null,"","#"+n);}catch(e){}
+}));
+function fromHash(){const h=location.hash.slice(1); if(h==="las") show("las",{scroll:false}); else if(h==="slk") show("slk",{scroll:false}); else if(h && views.slk.querySelector("#"+CSS.escape(h))) show("slk",{scroll:false,animate:false});}
+addEventListener("hashchange",fromHash); fromHash();
+
+/* ---------- SLK ---------- */
+const QUIZ={
+  pre:[
+    ["Which platform category lets you store files online and open them on any device?",["Mapping","Cloud computing","Microblogging","Video conferencing"],1],
+    ["Google Maps and OpenStreetMap belong to which category?",["Mapping","File management","Presentation","Social news"],0],
+    ["Your group must write one report together from different houses at the same time. What is best?",["A Word file on one laptop","A Facebook post","Google Docs","A printed draft"],2],
+    ["Wix, WordPress, and Google Sites are examples of…",["Learning management systems","Web page creation platforms","File converters","Microblogs"],1],
+    ["Which is a LIMITATION of social media for school projects?",["It is free","It reaches many people","Posts can get buried and spread misinformation","It supports photos"],2],
+    ["Canva, Prezi, and Google Slides are mainly used for…",["Presentation and visualization","Mapping","Video calls","File compression"],0],
+    ["iLovePDF and Smallpdf are examples of…",["Social networks","File management tools","Blogs","Mapping tools"],1],
+    ["What does 'nuance' mean in comparing platforms?",["A big obvious feature","A subtle but important difference","A platform's logo","A type of virus"],1],
+    ["Which criterion asks 'Who can see my content?'",["Cost","Privacy and security","Content format","Purpose"],1],
+    ["Google Classroom and Moodle are…",["Learning management systems","Web browsers","Mapping apps","Media sharing sites"],0]
+  ],
+  post:[
+    ["A teacher wants to post lessons, collect outputs, and record grades privately. Which platform fits?",["Instagram","Google Classroom","Google Earth","WeTransfer"],1],
+    ["Your barangay wants residents to see evacuation centers and routes. Best category?",["Mapping","Blogging","File management","Presentation"],0],
+    ["Which platform is best for a long personal reflection journal that others can read and search?",["Blog","Microblog","Video call","Zip tool"],0],
+    ["A file is too big to email. Which tool solves this?",["Prezi","Google Maps","A file compression or transfer tool","Messenger stickers"],2],
+    ["Which platform combination best fits: 'write together → present → promote to public'?",["Zoom → Waze → Dropbox","Google Docs → Google Slides → Facebook Page","Blogger → Google Earth → iLovePDF","Moodle → Reddit → Canva"],1],
+    ["Which is a strength of cloud storage?",["Works without internet always","Unlimited free space","Access and version history from any device","No sharing settings needed"],2],
+    ["A student has slow mobile data. Which concern is most important when choosing a platform?",["Accessibility","Logo color","Number of templates","Font choices"],0],
+    ["Why might a group avoid uploading private documents to unknown file-converter sites?",["They are too slow","Privacy and security risk","They are always paid","They only accept images"],1],
+    ["Which statement is TRUE?",["One platform is best for every task","The best platform depends on objective, audience, and situation","Social media is always the best for school","Paid platforms are always better"],1],
+    ["Which platform lets the public view a group's whole project (text, video, map) in one place?",["Google Sites","Calculator app","Messenger chat","Notepad"],0]
+  ]
+};
+const SCEN=[
+  ["Your class must hold a live discussion with a guest speaker from another province.",3],
+  ["You need to merge five scanned PDFs into one file before submitting.",2],
+  ["Your club wants a permanent online portfolio of all its activities.",4],
+  ["You want to announce a school fun run to as many people as possible within a day.",0],
+  ["Your group needs a shared folder where everyone uploads photos and drafts.",1],
+  ["You will report about the planets in front of the class.",5]
+];
+const CATS=["Social media","Cloud storage","File management","Video conferencing","Web page creation","Presentation"];
+const L="ABCD";
+function renderQuiz(id){
+  document.querySelector(`[data-quiz="${id}"]`).innerHTML=QUIZ[id].map((q,i)=>`<div class="q"><p><span class="n">${i+1}.</span>${q[0]}</p><div class="opts">${
+    q[1].map((o,j)=>`<label><input type="radio" name="${id}${i}" id="${id}${i}_${j}" value="${j}"><span><b>${L[j]}.</b> ${o}</span></label>`).join("")}</div></div>`).join("");
+}
+function checkQuiz(id,btn){
+  let s=0;
+  QUIZ[id].forEach((q,i)=>{
+    document.getElementsByName(id+i).forEach(r=>{const lab=r.closest("label");lab.classList.remove("right","wrong");
+      if(+r.value===q[2]) lab.classList.add("right"); else if(r.checked) lab.classList.add("wrong");});
+    const c=document.querySelector(`input[name="${id}${i}"]:checked`); if(c&&+c.value===q[2]) s++;
+  });
+  document.querySelector(`[data-score="${id}"]`).textContent=`Score: ${s} / ${QUIZ[id].length}`+(s>=8?" · Great job! ♡":s>=5?" · Good, review the parts you missed.":" · Study the lesson again.");
+  if(s>=8) celebrate(btn);
+}
+["pre","post"].forEach(renderQuiz);
+document.querySelectorAll("[data-check]").forEach(b=>b.addEventListener("click",()=>checkQuiz(b.dataset.check,b)));
+document.querySelectorAll("[data-reset]").forEach(b=>b.addEventListener("click",()=>{renderQuiz(b.dataset.reset);document.querySelector(`[data-score="${b.dataset.reset}"]`).textContent="";}));
+document.getElementById("checkMatch").addEventListener("click",e=>{
+  let s=0;document.querySelectorAll("#matchBox select").forEach(sel=>{const ok=sel.value===sel.dataset.ans;if(ok)s++;
+    sel.style.borderColor=sel.value?(ok?"var(--ok)":"var(--bad)"):"";});
+  document.getElementById("matchScore").textContent=`Score: ${s} / 5`+(s===5?" · Perfect! ♡":"");
+  if(s===5) celebrate(e.currentTarget);
+});
+document.getElementById("scenarios").innerHTML=SCEN.map((s,i)=>`<div class="q"><p><span class="n">${String.fromCharCode(97+i)}.</span>${s[0]}</p>
+  <select id="sc${i}" aria-label="Platform for situation ${i+1}"><option value="">Choose a category…</option>${CATS.map((c,j)=>`<option value="${j}">${c}</option>`).join("")}</select>
+  <input type="text" id="scw${i}" placeholder="Why?" aria-label="Reason for situation ${i+1}"></div>`).join("");
+document.getElementById("checkScen").addEventListener("click",e=>{
+  let s=0;SCEN.forEach((sc,i)=>{const el=document.getElementById("sc"+i);const ok=el.value!==""&&+el.value===sc[1];if(ok)s++;
+    el.style.borderColor=el.value?(ok?"var(--ok)":"var(--bad)"):"";});
+  document.getElementById("scenScore").textContent=`Score: ${s} / ${SCEN.length}`;
+  if(s===SCEN.length) celebrate(e.currentTarget);
+});
+const keyOf=id=>QUIZ[id].map((q,i)=>`<div>${i+1} · ${L[q[2]]}</div>`).join("");
+document.getElementById("keyPre").innerHTML=keyOf("pre");
+document.getElementById("keyPost").innerHTML=keyOf("post");
+document.getElementById("keyScen").innerHTML=SCEN.map((s,i)=>`<div>${String.fromCharCode(97+i)} · ${CATS[s[1]]}</div>`).join("");
+function toggler(btnId,boxId){const b=document.getElementById(btnId),k=document.getElementById(boxId);
+  b.addEventListener("click",()=>{k.hidden=!k.hidden;b.setAttribute("aria-expanded",String(!k.hidden));b.textContent=k.hidden?"Show answer key":"Hide answer key";});}
+toggler("toggleKey","keyBox");
+
+/* ---------- LAS ---------- */
+const LCATS=["Social media","Presentation","Cloud computing","File management","Mapping","Web page creation","Learning management system","Video conferencing"];
+const A1=[["Canva",1],["OpenStreetMap",4],["Dropbox",2],["Wix",5],["Instagram",0],["Moodle",6],["Smallpdf",3],["Google Meet",7],["Prezi",1],["Pinterest",0]];
+document.getElementById("las-a1").innerHTML=A1.map((a,i)=>`<div class="item"><span><b>${i+1}.</b>${a[0]}</span><select id="las-a1_${i}" aria-label="Category of ${a[0]}"><option value="">Choose…</option>${LCATS.map((c,j)=>`<option value="${j}">${c}</option>`).join("")}</select></div>`).join("");
+document.getElementById("las-k1").innerHTML=A1.map((a,i)=>`<div>${i+1} · ${LCATS[a[1]]}</div>`).join("");
+document.getElementById("las-chkA1").addEventListener("click",e=>{
+  let s=0;A1.forEach((a,i)=>{const el=document.getElementById("las-a1_"+i);const ok=el.value!==""&&+el.value===a[1];if(ok)s++;
+    el.style.borderColor=el.value?(ok?"var(--ok)":"var(--bad)"):"";});
+  document.getElementById("las-a1s").textContent=`Score: ${s} / 10`+(s>=8?" · Great job! ♡":"");
+  if(s>=8) celebrate(e.currentTarget);
+});
+toggler("las-tk","las-kb");
+</script>
+</body>
+</html>
